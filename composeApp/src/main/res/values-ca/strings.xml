@@ -184,6 +184,10 @@
     <string name="floatingMutePermissionRequest">请在系统设置中允许 MicYou 显示在其他应用上层喵，然后重新打开此开关喵~</string>
     <string name="floatingMutePermissionDenied">没有拿到悬浮窗权限喵，静音悬浮按钮没有开启喵~</string>
     <string name="floatingMuteEnabled">静音悬浮按钮开好啦喵~ 离开应用就会显示喵~</string>
+    <string name="floatingKeyOverlayLabel">键盘悬浮窗喵~</string>
+    <string name="floatingKeyOverlayDesc">串流时显示包含退格和回车按钮的小悬浮窗，给电脑发按键喵~</string>
+    <string name="floatingKeyOverlayEnabled">键盘悬浮窗开好啦喵~ 离开应用就会显示喵~</string>
+    <string name="floatingKeyOverlayContentDescription">退格与回车悬浮按键喵~</string>
     <string name="floatingMuteContentDescription">静音喵~</string>
     <string name="keepScreenOnLabel">保持屏幕常亮喵~</string>
     <string name="languageLabel">语言喵~</string>

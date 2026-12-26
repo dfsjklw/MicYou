@@ -97,6 +97,7 @@ import com.lanrhyme.micyou.viewmodel.ConnectionMode
 import com.lanrhyme.micyou.viewmodel.StreamState
 import com.lanrhyme.micyou.viewmodel.TransportProtocol
 import com.lanrhyme.micyou.network.hasControlMessage
+import com.lanrhyme.micyou.network.KeyEventMessage
 import com.lanrhyme.micyou.network.MuteMessage
 import com.lanrhyme.micyou.network.PluginMessage
 import com.lanrhyme.micyou.network.PongMessage
@@ -353,6 +354,9 @@ class AudioEngine constructor() {
         fun observeStreamState(): Flow<StreamState>? = getActiveEngine()?.streamState
 
         fun toggleMuteFromExternal(): Boolean? = getActiveEngine()?.toggleMute()
+
+        fun sendKeyEventFromExternal(key: String): Boolean =
+            getActiveEngine()?.sendKeyEvent(key) ?: false
 
         fun isHardwareAecAvailable(): Boolean = try {
             AcousticEchoCanceler.isAvailable()
@@ -1620,6 +1624,24 @@ class AudioEngine constructor() {
             ch.trySend(MessageWrapper(pluginMessage = message)).isSuccess
         } catch (e: Exception) {
             Logger.w("AudioEngine", "Failed to enqueue plugin message: ${e.message}")
+            false
+        }
+    }
+
+    /**
+     * Send a remote keyboard event ("enter", "backspace") over the TCP control
+     * channel (MessageWrapper field 9). Non-blocking; returns false when no
+     * session is active or the send buffer is full.
+     */
+    fun sendKeyEvent(key: String): Boolean {
+        if (_state.value != StreamState.Streaming && _state.value != StreamState.Connecting) {
+            return false
+        }
+        val ch = sendChannel ?: return false
+        return try {
+            ch.trySend(MessageWrapper(keyEvent = KeyEventMessage(key = key))).isSuccess
+        } catch (e: Exception) {
+            Logger.w("AudioEngine", "Failed to enqueue key event: ${e.message}")
             false
         }
     }

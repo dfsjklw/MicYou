@@ -220,6 +220,10 @@
     <string name="floatingMutePermissionRequest">Allow MicYou to display over other apps, then turn this switch on again</string>
     <string name="floatingMutePermissionDenied">Overlay permission was not granted, so the floating mute button stays off</string>
     <string name="floatingMuteEnabled">Floating mute button enabled. It appears when you leave the app.</string>
+    <string name="floatingKeyOverlayLabel">Floating Keyboard Keys</string>
+    <string name="floatingKeyOverlayDesc">Show a floating overlay with Backspace and Enter buttons to send keys to the PC while streaming</string>
+    <string name="floatingKeyOverlayEnabled">Floating keyboard overlay enabled. It appears when you leave the app.</string>
+    <string name="floatingKeyOverlayContentDescription">Floating Backspace and Enter keys</string>
     <string name="floatingMuteContentDescription">Mute</string>
     <string name="keepScreenOnLabel">Keep Screen On</string>
     <string name="languageLabel">Language</string>

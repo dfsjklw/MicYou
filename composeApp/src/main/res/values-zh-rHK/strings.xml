@@ -178,6 +178,10 @@
     <string name="floatingMutePermissionRequest">請在系統設定中允許 MicYou 顯示在其他應用程式上層，然後重新開啟此開關</string>
     <string name="floatingMutePermissionDenied">未授予懸浮窗權限，靜音懸浮按鈕未開啟</string>
     <string name="floatingMuteEnabled">靜音懸浮按鈕已開啟，離開本應用程式後顯示</string>
+    <string name="floatingKeyOverlayLabel">鍵盤懸浮窗</string>
+    <string name="floatingKeyOverlayDesc">串流時顯示包含退格同 Enter 掣嘅小懸浮窗，用來向電腦傳送按鍵</string>
+    <string name="floatingKeyOverlayEnabled">鍵盤懸浮窗已開啟，離開本應用程式後顯示</string>
+    <string name="floatingKeyOverlayContentDescription">退格同 Enter 懸浮按鍵</string>
     <string name="floatingMuteContentDescription">靜音</string>
     <string name="keepScreenOnLabel">保持螢幕常亮</string>
     <string name="languageLabel">語言</string>

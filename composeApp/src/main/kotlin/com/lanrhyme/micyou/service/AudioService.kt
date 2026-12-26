@@ -33,6 +33,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.lanrhyme.micyou.audio.AudioEngine
 import com.lanrhyme.micyou.MainActivity
+import com.lanrhyme.micyou.ui.overlay.FloatingKeyOverlay
 import com.lanrhyme.micyou.ui.overlay.FloatingMuteOverlay
 import com.lanrhyme.micyou.util.AppLanguage
 import com.lanrhyme.micyou.util.appLocale
@@ -70,10 +71,12 @@ class AudioService : Service() {
                 // the setting is on, permission is granted and the app is in
                 // the background.
                 FloatingMuteOverlay.sync(this)
+                FloatingKeyOverlay.sync(this)
             }
             ACTION_START_IDLE -> {
                 startForegroundService(useWifiLock = false, streaming = false)
                 FloatingMuteOverlay.dismiss()
+                FloatingKeyOverlay.dismiss()
             }
             // Streaming ended. A fresh instance means the service was already stopped
             // (the app was swiped away): there is no notification to downgrade, and
@@ -81,11 +84,13 @@ class AudioService : Service() {
             ACTION_STOP -> {
                 if (inForeground) enterIdle() else stopSelf()
                 FloatingMuteOverlay.dismiss()
+                FloatingKeyOverlay.dismiss()
             }
             ACTION_DISCONNECT -> {
                 AudioEngine.requestDisconnectFromNotification()
                 enterIdle()
                 FloatingMuteOverlay.dismiss()
+                FloatingKeyOverlay.dismiss()
             }
         }
         // The stream lives in AudioEngine, which dies with the process: a service the
@@ -168,6 +173,7 @@ class AudioService : Service() {
         // activity's view model and stops with it anyway; stop it here explicitly.
         AudioEngine.requestDisconnectFromNotification()
         FloatingMuteOverlay.dismiss()
+        FloatingKeyOverlay.dismiss()
         releaseSessionLocks()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         inForeground = false
@@ -184,6 +190,7 @@ class AudioService : Service() {
 
     override fun onDestroy() {
         FloatingMuteOverlay.dismiss()
+        FloatingKeyOverlay.dismiss()
         releaseSessionLocks()
         super.onDestroy()
     }

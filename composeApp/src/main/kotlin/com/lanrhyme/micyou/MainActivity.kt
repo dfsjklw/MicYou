@@ -43,6 +43,7 @@ import com.lanrhyme.micyou.service.AudioService
 import com.lanrhyme.micyou.theme.isDarkThemeActive
 import com.lanrhyme.micyou.ui.dialog.getRequiredPermissions
 import com.lanrhyme.micyou.ui.dialog.hasAllRequiredPermissions
+import com.lanrhyme.micyou.ui.overlay.FloatingKeyOverlay
 import com.lanrhyme.micyou.ui.overlay.FloatingMuteOverlay
 import com.lanrhyme.micyou.util.AppLanguage
 import com.lanrhyme.micyou.util.ContextHelper
@@ -281,6 +282,7 @@ class MainActivity : ComponentActivity() {
         // while this activity is in front, and re-check the overlay permission
         // after the user returns from the system settings page.
         FloatingMuteOverlay.onAppVisibilityChanged(this, true)
+        FloatingKeyOverlay.onAppVisibilityChanged(this, true)
     }
 
     override fun onStop() {
@@ -288,6 +290,7 @@ class MainActivity : ComponentActivity() {
         // instead of onPause keeps the button from covering the app in
         // split-screen, where the activity is still visible but loses focus.
         FloatingMuteOverlay.onAppVisibilityChanged(this, false)
+        FloatingKeyOverlay.onAppVisibilityChanged(this, false)
         super.onStop()
     }
 

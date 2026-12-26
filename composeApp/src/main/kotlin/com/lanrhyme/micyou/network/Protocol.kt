@@ -124,6 +124,16 @@ data class PongMessage(
     val timestamp: Long
 )
 
+@OptIn(ExperimentalSerializationApi::class)
+@Serializable
+data class KeyEventMessage(
+    @ProtoNumber(1)
+    val key: String = ""
+)
+
+const val KEY_EVENT_ENTER = "enter"
+const val KEY_EVENT_BACKSPACE = "backspace"
+
 /**
  * Cross-device plugin message, mirroring `micyou.PluginMessage` in
  * micyou-protocol/proto/network.proto (MessageWrapper field 7).
@@ -223,7 +233,7 @@ fun calculateUdpPort(tcpPort: Int): Int {
 
 /** 判断 MessageWrapper 是否包含控制消息（应通过 TCP 发送） */
 fun MessageWrapper.hasControlMessage(): Boolean {
-    return connect != null || mute != null || ping != null || pong != null || pluginMessage != null
+    return connect != null || mute != null || ping != null || pong != null || pluginMessage != null || keyEvent != null
 }
 
 @OptIn(ExperimentalSerializationApi::class)
@@ -242,5 +252,9 @@ data class MessageWrapper(
     // Cross-device plugin messaging (micyou-protocol network.proto field 7).
     // proto3 skips unknown fields, so legacy desktops simply ignore it.
     @ProtoNumber(7)
-    val pluginMessage: PluginMessage? = null
+    val pluginMessage: PluginMessage? = null,
+    // Remote keyboard event (micyou-protocol network.proto field 9).
+    // proto3 skips unknown fields, so legacy desktops simply ignore it.
+    @ProtoNumber(9)
+    val keyEvent: KeyEventMessage? = null
 )

@@ -19,6 +19,7 @@ pub mod alsa;
 pub mod adb;
 pub mod blackhole;
 pub mod firewall;
+pub mod keyboard;
 #[cfg(target_os = "linux")]
 pub mod pipewire;
 pub mod resources;

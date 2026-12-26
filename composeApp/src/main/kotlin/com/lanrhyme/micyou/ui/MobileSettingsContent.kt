@@ -63,6 +63,14 @@ internal fun MobileSettingsPage(
             viewModel.showSnackbar(context.getString(R.string.floatingMutePermissionDenied))
         }
     }
+    val keyOverlayPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (FloatingMuteOverlay.canDrawOverlays(context)) {
+            viewModel.setFloatingKeyOverlay(true)
+            viewModel.showSnackbar(context.getString(R.string.floatingKeyOverlayEnabled))
+        } else {
+            viewModel.showSnackbar(context.getString(R.string.floatingMutePermissionDenied))
+        }
+    }
 
     Column(
         Modifier.fillMaxSize()
@@ -82,19 +90,36 @@ internal fun MobileSettingsPage(
         ) {
             item {
                 section.Group(R.string.generalSection) {
-                    GeneralSettings(state, viewModel) { enabled ->
-                        when {
-                            !enabled -> viewModel.setFloatingMuteButton(false)
-                            FloatingMuteOverlay.canDrawOverlays(context) -> {
-                                viewModel.setFloatingMuteButton(true)
-                                viewModel.showSnackbar(context.getString(R.string.floatingMuteEnabled))
+                    GeneralSettings(
+                        state,
+                        viewModel,
+                        onOverlay = { enabled ->
+                            when {
+                                !enabled -> viewModel.setFloatingMuteButton(false)
+                                FloatingMuteOverlay.canDrawOverlays(context) -> {
+                                    viewModel.setFloatingMuteButton(true)
+                                    viewModel.showSnackbar(context.getString(R.string.floatingMuteEnabled))
+                                }
+                                else -> {
+                                    viewModel.showSnackbar(context.getString(R.string.floatingMutePermissionRequest))
+                                    FloatingMuteOverlay.overlayPermissionIntent(context)?.let { overlayPermission.launch(it) }
+                                }
                             }
-                            else -> {
-                                viewModel.showSnackbar(context.getString(R.string.floatingMutePermissionRequest))
-                                FloatingMuteOverlay.overlayPermissionIntent(context)?.let { overlayPermission.launch(it) }
+                        },
+                        onKeyOverlay = { enabled ->
+                            when {
+                                !enabled -> viewModel.setFloatingKeyOverlay(false)
+                                FloatingMuteOverlay.canDrawOverlays(context) -> {
+                                    viewModel.setFloatingKeyOverlay(true)
+                                    viewModel.showSnackbar(context.getString(R.string.floatingKeyOverlayEnabled))
+                                }
+                                else -> {
+                                    viewModel.showSnackbar(context.getString(R.string.floatingMutePermissionRequest))
+                                    FloatingMuteOverlay.overlayPermissionIntent(context)?.let { keyOverlayPermission.launch(it) }
+                                }
                             }
-                        }
-                    }
+                        },
+                    )
                 }
             }
             item { section.Group(R.string.appearanceSection) { AppearanceSettings(state, viewModel) } }
@@ -123,7 +148,12 @@ private class SettingsSection(val opacity: Float, val haze: HazeState?) {
 }
 
 @Composable
-private fun SettingsSection.GeneralSettings(s: AppUiState, vm: MainViewModel, onOverlay: (Boolean) -> Unit) {
+private fun SettingsSection.GeneralSettings(
+    s: AppUiState,
+    vm: MainViewModel,
+    onOverlay: (Boolean) -> Unit,
+    onKeyOverlay: (Boolean) -> Unit,
+) {
     Tile {
         MicSelect(stringResource(R.string.languageLabel), AppLanguage.entries.map {
             if (it == AppLanguage.System) stringResource(R.string.themeSystem) else it.label
@@ -169,6 +199,10 @@ private fun SettingsSection.GeneralSettings(s: AppUiState, vm: MainViewModel, on
     Tile {
         MicToggle(stringResource(R.string.floatingMuteLabel), stringResource(R.string.floatingMuteDesc),
             s.floatingMuteButton, onOverlay)
+    }
+    Tile {
+        MicToggle(stringResource(R.string.floatingKeyOverlayLabel), stringResource(R.string.floatingKeyOverlayDesc),
+            s.floatingKeyOverlay, onKeyOverlay)
     }
     Tile {
         MicToggle(stringResource(R.string.autoCheckUpdateLabel), stringResource(R.string.autoCheckUpdateDesc),

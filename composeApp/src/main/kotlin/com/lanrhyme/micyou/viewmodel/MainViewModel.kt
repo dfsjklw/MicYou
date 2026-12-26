@@ -119,6 +119,7 @@ data class AppUiState(
     val reconnectPeriodicMinutes: Int = 5,
     val keepScreenOn: Boolean = false,
     val floatingMuteButton: Boolean = false,
+    val floatingKeyOverlay: Boolean = false,
     val autoCheckUpdate: Boolean = true,
     val useMirrorDownload: Boolean = false,
     val mirrorCdk: String = "",
@@ -254,6 +255,7 @@ class MainViewModel : ViewModel() {
                         reconnectPeriodicMinutes = settingsState.reconnectPeriodicMinutes,
                         keepScreenOn = settingsState.keepScreenOn,
                         floatingMuteButton = settingsState.floatingMuteButton,
+                        floatingKeyOverlay = settingsState.floatingKeyOverlay,
                         autoCheckUpdate = settingsState.autoCheckUpdate,
                         useMirrorDownload = settingsState.useMirrorDownload,
                         mirrorCdk = settingsState.mirrorCdk,
@@ -324,6 +326,7 @@ class MainViewModel : ViewModel() {
     fun onStartupPermissionsGranted() = audioStreamViewModel.onStartupPermissionsGranted()
     fun setKeepScreenOn(enabled: Boolean) = settingsViewModel.setKeepScreenOn(enabled)
     fun setFloatingMuteButton(enabled: Boolean) = settingsViewModel.setFloatingMuteButton(enabled)
+    fun setFloatingKeyOverlay(enabled: Boolean) = settingsViewModel.setFloatingKeyOverlay(enabled)
     fun setVisualizerStyle(style: VisualizerStyle) = settingsViewModel.setVisualizerStyle(style)
     fun setAutoCheckUpdate(enabled: Boolean) = settingsViewModel.setAutoCheckUpdate(enabled)
     fun setUseMirrorDownload(enabled: Boolean) = settingsViewModel.setUseMirrorDownload(enabled)

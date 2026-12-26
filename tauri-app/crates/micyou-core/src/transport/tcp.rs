@@ -679,6 +679,7 @@ async fn handle_client(
                 pong: None,
                 plugin_message: None,
                 stats: None,
+                key_event: None,
             };
             if tx_ping.send(ping_msg).await.is_err() {
                 break;
@@ -849,6 +850,7 @@ async fn handle_message(
             }),
             plugin_message: None,
             stats: None,
+            key_event: None,
         };
         let permit = tokio::select! {
             biased;
@@ -894,6 +896,30 @@ async fn handle_message(
         if is_active(active_connection, takeover_token, connection_id).await {
             let logical = micyou_plugin::sync::from_wire(&plugin_message);
             plugins.bus.handle_incoming(&logical);
+        }
+    }
+    if let Some(key_event) = msg.key_event {
+        if is_active(active_connection, takeover_token, connection_id).await {
+            match crate::platform::keyboard::RemoteKey::parse(&key_event.key) {
+                Some(key) => {
+                    let result = tokio::task::spawn_blocking(move || {
+                        crate::platform::keyboard::send_key(key)
+                    })
+                    .await;
+                    match result {
+                        Ok(Ok(())) => log::debug!("Injected remote key event: {:?}", key),
+                        Ok(Err(err)) => {
+                            log::warn!("Failed to inject remote key event {:?}: {}", key, err)
+                        }
+                        Err(err) => {
+                            log::warn!("Remote key event task panicked for {:?}: {}", key, err)
+                        }
+                    }
+                }
+                None => {
+                    log::warn!("Ignoring unknown remote key event: {:?}", key_event.key);
+                }
+            }
         }
     }
 }

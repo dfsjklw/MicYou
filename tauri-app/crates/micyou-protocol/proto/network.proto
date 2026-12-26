@@ -15,6 +15,14 @@ message MessageWrapper {
     // Desktop to phone once a second while connected, so the phone can show link quality.
     // Unknown to legacy clients: proto3 skips it, so the wire stays compatible.
     StatsMessage stats = 8;
+    // Remote keyboard shortcut triggered from the mobile overlay ("enter", "backspace").
+    // Unknown to legacy peers: proto3 skips it, so the wire stays compatible.
+    KeyEventMessage keyEvent = 9;
+}
+
+// Remote keyboard event sent from the mobile overlay to the desktop.
+message KeyEventMessage {
+    string key = 1;
 }
 
 // Receive-side link statistics measured by the desktop.
